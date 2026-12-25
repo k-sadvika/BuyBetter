@@ -1,241 +1,252 @@
 # BuyBetter
 
-### Know what you buy. Understand what's inside your food.
+**Know what you buy. Understand what's inside your food.**
 
-BuyBetter is a Python-based web application that helps consumers explore packaged-food products through ingredient analysis, nutrition analysis, data validation, and product comparison.
+BuyBetter is a Python-based food product transparency application that helps consumers understand packaged food products through ingredient analysis, nutritional information, data completeness checks, and product comparison.
 
-It retrieves product information from the Open Food Facts database and processes the available data to make ingredient details and nutritional information easier to understand.
-
-The project focuses on improving food-label transparency by helping users examine what goes into packaged products rather than relying only on the information presented on the front of a package.
-
----
+The application uses product information from the Open Food Facts database and presents it in an accessible format.
 
 ## Features
 
 ### 1. Product Search
-
-Users can search for packaged-food products using:
-
-- Product name
-- Barcode
-
-The application retrieves available product information, including:
-
-- Product name
-- Brand
-- Quantity
-- Barcode
-- Product image
-- Ingredient list
-- Nutritional information
-- Allergen information
+- Search for packaged food products by product name or barcode.
+- View product details, including brand, product name, quantity, and barcode.
+- Retrieve available product information from Open Food Facts.
 
 ### 2. Ingredient Analysis
-
-BuyBetter analyses the ingredient list and provides an ingredient-by-ingredient breakdown.
-
-Its functionality includes:
-
-- **Ingredient identification:** Matches recognised ingredients against an internal ingredient database.
-- **Ingredient classification:** Groups recognised ingredients into categories such as preservatives, emulsifiers, sweeteners, flavouring agents, vegetable oils and other ingredient categories.
-- **INS code recognition:** Identifies recognised additives using their International Numbering System (INS) codes.
-- **Sub-ingredient analysis:** Identifies and displays ingredients within compound ingredients.
-- **Allergen identification:** Highlights recognised allergen information from ingredient names and keywords.
-- **Added-sugar indicators:** Identifies listed ingredients associated with added sugars.
-- **Salt-related ingredients:** Identifies recognised salt-related ingredients.
-- **Additive identification:** Lists recognised ingredients categorised as additives.
-
-The application also displays:
-- Total ingredient count
-- Number of identified ingredients
-- Number of unidentified ingredients
-- Ingredient categories and relevant flags
+- Analyse ingredients individually.
+- Identify recognised ingredients using an internal ingredient database.
+- Categorise ingredients based on their properties.
+- Recognise INS additive codes.
+- Analyse nested ingredients and sub-ingredients where available.
+- Identify potential allergens and allergen-related keywords.
+- Highlight added-sugar indicators and salt-related ingredients.
+- Identify recognised food additives.
 
 ### 3. Nutrition Analysis
-
-The application examines available nutritional information per 100 g.
-
-Nutritional parameters include:
-
-- Calories
+Display available nutritional information, including:
+- Energy
 - Protein
 - Carbohydrates
-- Total sugar
+- Total sugars
 - Total fat
 - Saturated fat
 - Fibre
 - Sodium
 
-It also applies preliminary screening indicators using configured thresholds to flag selected nutritional values, including:
-
+The application also highlights selected nutritional observations, including:
 - High sugar
 - High saturated fat
 - High sodium
 - Low protein
 
-Missing or invalid nutritional values are handled separately rather than being estimated.
+These observations are based on configured screening thresholds and are intended for general information, not medical or dietary advice.
 
-### 4. Product Data Validation
+### 4. Data Completeness
+- Check the availability of important product information.
+- Identify missing product details, ingredients, and nutritional values.
+- Display a data completeness percentage.
 
-BuyBetter checks the availability of important product information.
-
-The validation process includes:
-
-- Product name availability
-- Brand availability
-- Quantity availability
-- Ingredient-list availability
-- Nutritional information availability
-- Allergen information warnings
-- Identification of missing nutritional values
-
-An information-completeness percentage indicates how much of the expected information is available.
-
-This percentage measures data availability, not the accuracy or quality of the product.
+The completeness percentage indicates how much information is available. It does not guarantee that the information is accurate or complete.
 
 ### 5. Product Comparison
+- Compare two packaged food products, including products from different brands.
+- Display product names and brand names.
+- Compare ingredient counts and ingredient lists.
+- Identify common and differing ingredients where recognised.
+- Compare available nutritional values.
+- Display unavailable information as **Not available** rather than estimating or assuming values.
 
-Users can compare two packaged-food products.
-
-The comparison includes:
-
-- Product names and brands
-- Total ingredient counts
-- Ingredient lists
-- Common ingredients
-- Differing ingredients
-- Available nutritional values per 100 g
-
-When nutritional information is missing, the application displays it as unavailable instead of estimating or inventing a value.
-
-The comparison is intended to present product information clearly, without assigning health scores or declaring an overall winner.
-
----
+The comparison does not assign health scores, declare winners, or rank products.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Streamlit | Web application interface |
-| Open Food Facts API | Product information retrieval |
+| Streamlit | User interface |
+| Open Food Facts API | Product information source |
 | Requests | API communication |
 | Pandas | Data handling |
 | NumPy | Numerical operations |
-| Scikit-learn | Machine-learning library included in the project dependencies |
-| Plotly | Data visualisation library included in the project dependencies |
-
----
+| Scikit-learn | Included dependency |
+| Plotly | Included dependency for visualisation |
 
 ## Project Structure
-
-The main application and supporting modules are organised as follows:
 
 ```text
 BuyBetter/
 │
-├── app.py
-├── requirements.txt
+├── .streamlit/
+│   └── config.toml
+│
+├── data/
+│
+├── docs/
+│   ├── PROJECT_REPORT.md
+│   └── TESTING.md
+│
+├── screenshots/
+│   ├── BuyBetter_Homepage.png
+│   ├── Product_search_results.png
+│   ├── Product_overview_with_brand_and_barcode.png
+│   ├── Data_Completeness.png
+│   ├── Ingredient_By_Ingredient_Breakdown.png
+│   ├── Nutrition_Observations_and_Allergens.png
+│   ├── Ingredient_Comparison.png
+│   ├── Product_Comparison.png
+│   └── Nutrition_Comparison.png
 │
 ├── services/
 │   ├── product_lookup.py
 │   ├── ingredient_analyzer.py
 │   ├── nutrition_analyzer.py
 │   ├── data_validator.py
-│   └── product_comparator.py
+│   ├── product_comparator.py
+│   └── test_product_lookup.py
 │
-├── test_product_lookup.py
+├── .gitignore
+├── app.py
+├── README.md
+├── requirements.txt
 └── test_analysis.py
 ```
 
-**Module responsibilities:**
-
-- `app.py` — Main Streamlit application and user interface.
-- `product_lookup.py` — Retrieves product information from Open Food Facts.
-- `ingredient_analyzer.py` — Identifies, classifies and analyses ingredients.
-- `nutrition_analyzer.py` — Examines nutritional values and applies screening indicators.
-- `data_validator.py` — Checks product-data availability and completeness.
-- `product_comparator.py` — Handles product comparison.
-- `test_product_lookup.py` — Tests product lookup functionality.
-- `test_analysis.py` — Tests ingredient analysis, nutrition analysis and product comparison.
-
----
-
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/BuyBetter.git
+git clone https://github.com/k-sadvika/BuyBetter.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd BuyBetter
 ```
 
-### 2. Create a virtual environment (recommended)
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
+### 4. Activate the Virtual Environment
 
-**Windows:**
-```bash
-venv\Scripts\activate
+For Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the application
+### 6. Run the Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your default web browser.
+The application will open in your default browser.
 
----
+## Running the Tests
+
+The project includes scripts for testing product lookup and analysis functionality.
+
+### Product Lookup Test
+
+Run the following commands from the project root directory in Windows PowerShell:
+
+```powershell
+$env:PYTHONPATH="."
+python services/test_product_lookup.py
+```
+
+### Analysis Test
+
+```bash
+python test_analysis.py
+```
+
+For additional testing information, refer to [TESTING.md](docs/TESTING.md).
 
 ## Data Source
 
-BuyBetter uses the **Open Food Facts API** to retrieve packaged-food product information.
+BuyBetter retrieves packaged food product information from the **Open Food Facts** database.
 
-Product-data availability depends on the records maintained in the Open Food Facts database. Consequently, some products may have incomplete ingredient lists, nutritional values or allergen information.
+Open Food Facts is an open database of food products containing information such as ingredients, nutritional values, brands, and allergens.
 
----
+Product information availability varies depending on the data submitted for each product.
 
 ## Limitations
 
-- Product information depends on the availability and quality of Open Food Facts records.
-- Ingredient identification is limited to the application's internal ingredient database and recognition rules.
-- Unrecognised ingredients may be classified as unidentified.
-- Allergen identification depends on the available product information and recognised ingredient keywords.
-- Nutrition screening indicators use configured thresholds and should not be treated as medical or dietary advice.
-- The application does not independently verify manufacturer-provided product information.
-- Information completeness does not guarantee information accuracy.
-
----
+- Product information depends on the availability and quality of data in Open Food Facts.
+- Some products may have incomplete ingredient or nutritional information.
+- Ingredient recognition depends on the application's internal database and recognition logic.
+- Differences in ingredient naming and formatting may affect ingredient matching.
+- Nutritional observations use predefined screening thresholds and should not be treated as medical advice.
+- The data completeness percentage measures information availability, not data accuracy.
 
 ## Future Enhancements
 
-Potential improvements include:
+- Expand the internal ingredient database.
+- Improve ingredient recognition and matching.
+- Improve handling of different ingredient naming formats.
+- Increase product data coverage.
+- Expand automated testing.
+- Explore application deployment.
 
-- Expanding the ingredient database.
-- Improving ingredient and allergen recognition.
-- Increasing product-data coverage.
-- Expanding automated test coverage.
-- Deploying the application online.
+## Documentation
 
----
+Additional project documentation is available in the `docs/` directory:
+
+- [Project Report](docs/PROJECT_REPORT.md)
+- [Testing Documentation](docs/TESTING.md)
+
+## Application Screenshots
+
+### 1. Homepage
+
+![BuyBetter Homepage](screenshots/BuyBetter_Homepage.png)
+
+### 2. Product Search Results
+
+![Product Search Results](screenshots/Product_search_results.png)
+
+### 3. Product Overview
+
+![Product Overview](screenshots/Product_overview_with_brand_and_barcode.png)
+
+### 4. Data Completeness
+
+![Data Completeness](screenshots/Data_Completeness.png)
+
+### 5. Ingredient Analysis
+
+![Ingredient Breakdown](screenshots/Ingredient_By_Ingredient_Breakdown.png)
+
+### 6. Nutrition Observations and Allergen Information
+
+![Nutrition and Allergens](screenshots/Nutrition_Observations_and_Allergens.png)
+
+### 7. Ingredient Comparison
+
+![Ingredient Comparison](screenshots/Ingredient_Comparison.png)
+
+### 8. Product Comparison
+
+![Product Comparison](screenshots/Product_Comparison.png)
+
+### 9. Nutritional Comparison
+
+![Nutritional Comparison](screenshots/Nutrition_Comparison.png)
 
 ## Acknowledgements
 
-- **Open Food Facts** — Open product database and API.
-- **Streamlit** — Framework for building the web application.
-
----
-
-**BuyBetter is an educational project focused on packaged-food transparency and helping consumers make more informed observations about the products they purchase.**
+- [Open Food Facts](https://world.openfoodfacts.org/) for providing the product database and API.
+- The open-source Python community and the developers of the libraries used in this project.
